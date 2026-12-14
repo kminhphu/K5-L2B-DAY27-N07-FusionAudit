@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Cảm biến cam01 đạt chuẩn (2.0-2.4 px -> Release phần cảm biến); chỉ sửa cuboid 3D track 3 frame 10..19 về l=4.35m
+sequence_01,cam03,8,khong,2,0,SNS,Rework,Hiệu chuẩn lại extrinsic cam03 từ frame 8..19 (lệch 1.10 deg ~ 19 px về < 0.5 deg - SNS) và sửa track 3 frame 10..19 (LBL); giữ cam03 frame 0..7
+sequence_01,cam05,,khong,1,0,LBL,Rework,Cảm biến cam05 đạt chuẩn (2.2-2.4 px -> Release phần cảm biến); chỉ sửa cuboid 3D track 3 frame 10..19 về l=4.35m
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Cảm biến cam01 đạt chuẩn (1.7-2.2 px -> Release phần cảm biến); sửa nhãn 3D đảo yaw 180 deg cho track 2 (frame 6..9) và đổi lại track_id 4 <-> 6 từ frame 12..19
+sequence_03,cam03,,khong,3,0,LBL,Rework,Cảm biến cam03 đạt chuẩn (2.1-2.2 px -> Release phần cảm biến); sửa nhãn 3D đảo yaw 180 deg cho track 2 (frame 6..9) và đổi lại track_id 4 <-> 6 từ frame 12..19
+sequence_03,cam05,,co,3,0,SNS,Rework,Đồng bộ lại timestamp ảnh cam05 suốt frame 0..19 (xe chạy lệch 12.5-118.5 px còn xe đỗ 1.9 px - SNS/PRC) và đổi lại track_id 4 <-> 6 từ frame 12..19 (LBL)
+sequence_04,cam01,,khong,2,0,LBL,Rework,Cảm biến cam01 đạt chuẩn (2.1-2.6 px); thu chiều dài cuboid track 5 frame 0..19 từ 9.50m về ~4.5m (LBL) và xóa box ma track 90 frame 4..11 (MDL)
+sequence_04,cam03,,khong,1,0,LBL,Rework,Cảm biến cam03 đạt chuẩn (1.8-2.9 px); thu chiều dài cuboid track 5 frame 0..19 từ 9.50m về ~4.5m (LBL)
+sequence_04,cam05,,khong,2,0,MDL,Rework,Cảm biến cam05 đạt chuẩn (2.3-3.1 px); xóa box ma track 90 frame 4..11 (0 điểm LiDAR - MDL) và thu chiều dài cuboid track 5 frame 0..19 về ~4.5m (LBL)
+sequence_05,cam01,12,khong,3,0,SNS,Rework,Hiệu chuẩn lại extrinsic cam01 từ frame 12..19 (lệch 0.75 deg ~ 13 px về < 0.5 deg - SNS; giữ frame 0..11) và đổi lại track_id 3 <-> 8 từ frame 15..19 (LBL)
+sequence_05,cam03,,khong,2,0,LBL,Rework,Cảm biến cam03 đạt chuẩn (2.3-2.6 px -> Release phần cảm biến); chỉ sửa nhãn 3D đổi lại track_id 3 <-> 8 từ frame 15..19
+sequence_05,cam05,,khong,2,0,LBL,Rework,Cảm biến cam05 đạt chuẩn (2.1-2.2 px -> Release phần cảm biến); chỉ sửa nhãn 3D đổi lại track_id 3 <-> 8 từ frame 15..19

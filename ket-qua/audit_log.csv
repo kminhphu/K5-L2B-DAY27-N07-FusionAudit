@@ -14,3 +14,7 @@ sequence_03,11,4,cam01,P3,Kiểm tra nhãn track 4 và track 6 trước mốc c�
 sequence_03,12,6,cam01,P3,Xác nhận cặp cờ implied_speed ở track 4 và track 6 (frame 11..12),Sang frame 12 hai xe đỗ track 4 và track 6 bị đổi chéo track_id cho nhau (ID swap)
 sequence_04,0,5,cam01,P4,Xác nhận cờ size_plausible track 5 (l=9.50m suốt frame 0..19),Track 5 là xe con bình thường (~4.5m) nhưng bị vẽ hộp cuboid dài gấp đôi kích thước thật (l=9.50m)
 sequence_04,6,90,cam01,P4,Xác nhận cờ no_support track 90 (<10 pts ở frame 4..11),Bắt đầu từ frame 4 xuất hiện hộp T90 lơ lửng ở khoảng trống với 0 điểm LiDAR và không có xe trên ảnh (box ma)
+sequence_05,11,1,cam01,P2,Kiểm tra cam01 trước mốc cờ calib_step trên hold-out (frame 12..19),Tại frame 11 các hộp xe đỗ (~2.3 px) và xe chạy (~2.1 px) trên cam01 ôm khít thân xe
+sequence_05,13,1,cam01,P2,Xác nhận cờ calib_step cam01 (0.75 deg ở frame 12..19) trên sequence_05,Sang frame 13 toàn bộ xe đỗ (~13.4 px) và xe chạy (~12.4 px) trên cam01 đều bị lệch ngang khỏi thân xe
+sequence_05,14,3,cam03,P2,Kiểm tra vị trí track 3 và track 8 trước mốc cờ implied_speed (frame 14..15),Tại frame 14 trên cam03 xe đỗ T3 và xe chạy T8 mang đúng track_id gốc
+sequence_05,15,8,cam03,P2,Xác nhận cặp cờ implied_speed ở track 3 (95 m/s) và track 8 (91 m/s),Sang frame 15 hai xe T3 và T8 bị đổi chéo track_id cho nhau (ID swap)

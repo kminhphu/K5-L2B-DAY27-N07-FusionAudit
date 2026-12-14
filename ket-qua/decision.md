@@ -1,0 +1,22 @@
+# Quyết định bàn giao · Day 27
+
+Quyết định được chia tới **đơn vị nhỏ nhất có bằng chứng** (tách riêng đoạn frame của từng camera bị lỗi cảm biến, từng đoạn track 3D bị lỗi nhãn, và giải phóng `Release` các camera / đoạn frame / track sạch để tối ưu chi phí sửa).
+
+| Sequence | Đơn vị (camera / track / đoạn frame) | Quyết định | Mã gốc | Con số làm bằng chứng | Điều kiện để Release sau khi sửa |
+| --- | --- | :---: | :---: | --- | --- |
+| `sequence_01` | `cam03` (`frame 8..19`) | **Rework** | `SNS` | Góc lệch `1.10 deg` (`> 0.5 deg`); xe đỗ lệch `18.7 px`, xe chạy lệch `20.5 px` (so với `1.4–2.9 px` ở `frame 0..7`) | Hiệu chuẩn lại ma trận ngoại tham số `cam03` từ `frame 8..19` sao cho độ lệch trung vị `< 0.5 deg` (`< 8.7 px`) |
+| `sequence_01` | `track 3` (`frame 10..19`) | **Rework** | `LBL` | `size_cv = 0.1111` (`> 0.05`); chiều dài hộp phình `+25%` từ `4.35 m` lên `~5.44 m` vượt đám điểm LiDAR | Cố định kích thước cuboid `track 3` ở `frame 10..19` về trung vị `frame 0..9` (`l = 4.35 m`) và chạy lại `size_drift` ra 0 cờ |
+| `sequence_01` | `cam01 (0..19)`, `cam05 (0..19)`, `cam03 (0..7)` & `track 1, 2, 4..10` | **Release** | — | Độ lệch `1.4–2.9 px` (`<= 0.21 deg`), `size_cv = 0.0`, `yaw_jump = 0.0 deg` | Sẵn sàng bàn giao ngay sau khi ghép bản sửa `cam03 (8..19)` và `track 3 (10..19)` |
+| `sequence_02` | Toàn bộ `sequence_02` (`cam01, cam03, cam05` & `track 1..10`, `frame 0..19`) | **Release** | — | **0 cờ** trên cả 6 luật; độ lệch trung vị `1.6–3.1 px` (`<= 0.24 deg`), `size_cv = 0.0`, `>= 20` điểm LiDAR/frame, đã mở ảnh kiểm mẫu | Bàn giao toàn bộ không cần chỉnh sửa |
+| `sequence_03` | `cam05` (`frame 0..19`) | **Rework** | `SNS` / `PRC` | `moving_only` báo `9.7 px` (`frame 0..9`): xe đỗ khớp `1.9–2.1 px` nhưng xe chạy lệch `12.5 px` (`track 8` lệch `118.5 px` ở `frame 15`) | Bù độ trễ timestamp luồng ảnh `cam05` trên toàn đoạn `frame 0..19` cho tới khi chênh lệch `moving - static <= 6.0 px` |
+| `sequence_03` | `track 2` (`frame 6..9`) | **Rework** | `LBL` | `max_yaw_jump_deg = 180.0 deg` tại `frame 6` (lật ngược đầu–đuôi hộp rồi trả lại ở `frame 10`) | Cộng/trừ `180°` góc `yaw` của `track 2` trong `frame 6..9` và kiểm lại `max_yaw_jump_deg < 120°` |
+| `sequence_03` | `track 4` & `track 6` (`frame 12..19`) | **Rework** | `LBL` | `implied_speed = 84 m/s` (`> 50 m/s`) giữa `frame 11..12` trên cả hai xe đỗ | Đổi lại nhãn `track_id` `4 <-> 6` từ `frame 12..19` và kiểm lại tốc độ tức thời `<= 1.5 m/s` |
+| `sequence_03` | `cam01 (0..19)`, `cam03 (0..19)` & `track 1, 3, 5, 7..10` | **Release** | — | Độ lệch `1.7–2.2 px` (`<= 0.15 deg`), kích thước và hướng hộp ổn định suốt 20 frame | Bàn giao ngay phần cảm biến `cam01`, `cam03` và các track sạch |
+| `sequence_04` | `track 5` (`frame 0..19`) | **Rework** | `LBL` | `size_plausible` báo `l = 9.50 m, w = 1.77 m, h = 1.50 m` (vượt `[3.0, 6.0] m` cho xe con thật `~4.5 m`) | Co chiều dài cuboid `track 5` suốt `frame 0..19` ôm đúng cụm điểm LiDAR xe con (`l ~ 4.5 m`) |
+| `sequence_04` | `track 90` (`frame 4..11`) | **Rework** | `MDL` / `LBL` | `no_support`: `0` điểm LiDAR (`< 10 pts`) suốt 8 frame liên tiếp, không khớp detection 2D và không có xe trên ảnh | Xóa toàn bộ box ma `track 90` ở `frame 4..11` khỏi `labels.json` |
+| `sequence_04` | `cam01, cam03, cam05 (0..19)` & `track 1..4, 6..10` | **Release** | — | Cả 3 camera khớp `1.8–3.1 px` (`<= 0.25 deg`), các track còn lại có `size_cv = 0.0` và `>= 20` điểm LiDAR | Dữ liệu cảm biến cả 3 camera đạt chuẩn, giải phóng sau khi cập nhật `labels.json` |
+| `sequence_05` | `cam01` (`frame 12..19`) | **Rework** | `SNS` | `calib_step` báo `0.75 deg` (`> 0.5 deg`); xe đỗ lệch `13.4 px`, xe chạy lệch `12.4 px` (so với `2.1–2.3 px` ở `frame 0..11`) | Hiệu chuẩn lại ngoại tham số `cam01` cho đoạn `frame 12..19` về `< 0.5 deg` |
+| `sequence_05` | `track 3` & `track 8` (`frame 15..19`) | **Rework** | `LBL` | `implied_speed` báo `95 m/s` (`track 3`) và `91 m/s` (`track 8`) tại bước chuyển `frame 14..15` | Hoán đổi lại `track_id` `3 <-> 8` từ `frame 15..19` và chạy lại `implied_speed` ra 0 cờ |
+| `sequence_05` | `cam03 (0..19)`, `cam05 (0..19)`, `cam01 (0..11)` & `track 1, 2, 4..7, 9, 10` | **Release** | — | Độ lệch `2.1–2.6 px`, `332–408` điểm LiDAR/frame, `size_cv = 0.0`, `yaw_jump = 0.0 deg` | Giải phóng sau khi ghép bản sửa `cam01 (12..19)` và `track 3 <-> 8 (15..19)` |
+
+Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).

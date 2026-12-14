@@ -1,0 +1,13 @@
+seq,unit,diagnosis,frames_flagged,estimate,before_after_px
+sequence_01,cam01,OK (Sạch),0,Không cần bù,đỗ 2.4 px / chạy 2.0 px
+sequence_01,cam03 (f8..19),CALIBRATION (SNS),12,Xoay bù Δyaw = -0.92 deg (gốc lệch ~0.92 deg),19.0 px -> 2.6 px
+sequence_01,cam05,OK (Sạch),0,Không cần bù,đỗ 2.4 px / chạy 2.1 px
+sequence_02,cam01,OK (Sạch),0,Không cần bù,đỗ 1.7 px / chạy 2.3 px
+sequence_02,cam03,OK (Sạch),0,Không cần bù,đỗ 1.9 px / chạy 2.7 px
+sequence_02,cam05,OK (Sạch),0,Không cần bù,đỗ 2.4 px / chạy 2.5 px
+sequence_03,cam01,OK (Sạch),0,Không cần bù,đỗ 2.2 px / chạy 1.6 px
+sequence_03,cam03,OK (Sạch),0,Không cần bù,đỗ 1.9 px / chạy 2.3 px
+sequence_03,cam05 (f0..15),TIME-SYNC (SNS/PRC),16,Bù trễ Δt = +200 ms trên toàn luồng cam05,11.1 px -> 2.5 px
+sequence_04,cam01,OK (Sạch),0,Không cần bù,đỗ 3.0 px / chạy 2.5 px
+sequence_04,cam03,OK (Sạch),0,Không cần bù,đỗ 1.8 px / chạy 3.0 px
+sequence_04,cam05,OK (Sạch),0,Không cần bù,đỗ 3.2 px / chạy 2.5 px
